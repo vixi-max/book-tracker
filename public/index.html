@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Book Reading Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div class="max-w-6xl mx-auto p-6">
+    <h1 class="text-3xl font-bold mb-4">Book Reading Tracker</h1>
+
+    <!-- Form -->
+    <section class="bg-white p-6 rounded-lg shadow mb-6">
+      <h2 class="text-xl font-semibold mb-4">Register a new book</h2>
+      <form id="book-form" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <input required name="title" placeholder="Title" class="p-2 border rounded"/>
+        <input name="author" placeholder="Author" class="p-2 border rounded"/>
+
+        <input required name="pages" type="number" min="1" placeholder="Number of pages" class="p-2 border rounded"/>
+
+        <select name="status" class="p-2 border rounded">
+          <option>Want to read</option>
+          <option>Currently reading</option>
+          <option>Read</option>
+          <option>Re-read</option>
+          <option>DNF</option>
+          <option>Returned Unread</option>
+        </select>
+
+        <input name="price" type="number" min="0" step="0.01" placeholder="Price" class="p-2 border rounded"/>
+
+        <input name="pagesRead" type="number" min="0" placeholder="Pages read (0 by default)" class="p-2 border rounded"/>
+
+        <select name="format" class="p-2 border rounded">
+          <option>Print</option>
+          <option>PDF</option>
+          <option>Ebook</option>
+          <option>AudioBook</option>
+        </select>
+
+        <input name="suggestedBy" placeholder="Suggested by" class="p-2 border rounded"/>
+
+        <div class="flex items-center gap-2">
+          <label class="flex items-center gap-2">
+            <input id="finished-checkbox" type="checkbox" name="finished" class="h-4 w-4"/>
+            <span>Finished (manual)</span>
+          </label>
+        </div>
+
+        <div class="md:col-span-3">
+          <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add book</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Summary -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="font-semibold">Total books</h3>
+        <div id="total-books" class="text-2xl mt-2">0</div>
+      </div>
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="font-semibold">Books finished</h3>
+        <div id="books-finished" class="text-2xl mt-2">0</div>
+      </div>
+      <div class="bg-white p-4 rounded shadow">
+        <h3 class="font-semibold">Total pages read</h3>
+        <div id="pages-read-total" class="text-2xl mt-2">0</div>
+      </div>
+    </section>
+
+    <!-- Book list -->
+    <section id="books-container" class="space-y-4"></section>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
+
